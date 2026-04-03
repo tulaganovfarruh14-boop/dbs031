@@ -12,14 +12,14 @@ class Research:
             content = f.read()
 
 
-            lines = content.split("\n")
-
-            header = lines[0].split(",")  
-            if len(header) != 2:         
-                raise ValueError("Incorrect")
-            for line in lines[1:]:                    
-                if line not in ["0,1", "1,0"]:   
-                    raise ValueError("Incorrect data")
+        lines = content.split("\n")
+        lines = [line for line in lines if line]
+        header = lines[0].split(",")  
+        if len(header) != 2:         
+            raise ValueError("Incorrect")
+        for line in lines[1:]:                    
+            if line not in ["0,1", "1,0"]:   
+                raise ValueError("Incorrect data")
 
 
         return content
